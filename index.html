@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#380724">
+<title>罗曼城 · 脆皮捏捏</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath fill='%23ff3884' d='M26 48C-16 23 7-9 26 10 45-9 68 23 26 48'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+ <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="5.5" cy="18.5" rx="3.5" ry="2.7"/><ellipse cx="17.5" cy="16.5" rx="3.5" ry="2.7"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+ <symbol id="turn" viewBox="0 0 24 24"><path d="M6 17c-8-2-5-8 6-8s14 6 6 8l-5 .7m3-3.7-3 3.7 4 2.3M12 5v7"/></symbol>
+ <symbol id="house" viewBox="0 0 24 24"><path d="m2 11 9-8h2l9 8m-18-1v9q0 2 2 2h4v-7h4v7h4q2 0 2-2v-9"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 .7 6M3 4v6h6"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" stroke-width="3"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4q0-3 3-1l13 8q2 1 0 2L8 21q-3 2-3-1Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+ <symbol id="press" viewBox="0 0 24 24"><path d="M4 10a6 6 0 1 1 11-3M8 13V7c0-3 4-3 4 0v5-2q3-1 4 1 3-1 4 2l-1 6q-.5 3-4 3h-3q-2 0-4-2l-4-5q-1-3 2-2l2 1z"/></symbol>
+</defs></svg>
+<section id="intro">
+ <div id="panorama"><div id="stadium"></div><div id="blossom"></div></div>
+ <div id="shade"></div>
+ <canvas id="rain"></canvas>
+ <div id="identity">
+ <svg viewBox="0 0 60 56" style="width:54px;height:51px;stroke:none;overflow:visible">
+  <path fill="#fff" d="M30 46C-10 23 13 1 30 15 47 1 70 23 30 46"/>
+  <path stroke="#ff66a6" stroke-width="3.4" d="M9 30C-19 56 69 23 54 17"/>
+  <path fill="#ff4690" d="M30 19h7l-5 7h5L24 40l4-10h-5z"/><path fill="#ffdf75" d="M46 0q1 8 8 8-7 1-8 9-1-8-8-9 7 0 8-8"/>
+ </svg>
+ <div>罗曼城<small>ROMAN CITY</small></div>
+ </div>
+ <div id="hero">
+  <div class="eyebrow"><i></i>小怪物乐园<i></i></div>
+  <h1><img src="title.png" draggable="false" alt="脆皮捏捏"></h1>
+  <button id="start"><svg><use href="#play"/></svg>开始游戏</button>
+ </div>
+ <div class="hint" id="look"><svg><use href="#turn"/></svg>拖动环顾舞台</div>
+</section>
+<section id="world" hidden>
+ <div id="city"></div><div id="base"><i></i></div>
+ <div id="info"><div id="serial"></div><h2 id="name"></h2><div id="birth"></div></div>
+ <canvas id="scene" tabindex="0" aria-label="轻按裂壳，拖动旋转。键盘空格捏，左右键切换"></canvas>
+ <button id="back" class="glass circle" aria-label="返回入口"><svg><use href="#house"/></svg></button>
+ <button id="left" class="glass circle cycle" aria-label="上一只"><svg><use href="#prev"/></svg></button>
+ <button id="right" class="glass circle cycle" aria-label="下一只"><svg class="flip"><use href="#prev"/></svg></button>
+ <div id="dock">
+ <div class="hint"><svg><use href="#press"/></svg>轻按裂壳<span></span><svg><use href="#turn"/></svg>拖动旋转</div>
+ <div id="actions"><button id="gallery"><svg><use href="#grid"/></svg>图鉴<b id="progress"></b></button><button id="restore"><svg><use href="#reset"/></svg>复原</button></div>
+ </div>
+</section>
+<nav><button class="glass" id="songs" aria-label="音乐与音效"><svg><use href="#music"/></svg><span>音乐</span></button>
+<button class="glass circle" id="expand" aria-label="全屏"><svg><use href="#full"/></svg></button></nav>
+<dialog id="album"><div class="head"><h2>罗曼城图鉴</h2><small id="found"></small><button class="close circle" aria-label="关闭"><svg><use href="#close"/></svg></button></div><div id="list"></div></dialog>
+<dialog id="player">
+ <div class="head"><h2>随身听</h2><button class="close circle" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div id="soundset"><strong>脆皮音效</strong><button role="switch" aria-label="脆皮音效" aria-checked="true" id="sfx"></button></div>
+ <div id="queue" hidden><div id="track"></div><div id="scrub"><time id="elapsed">0:00</time><input id="seek" aria-label="歌曲进度" type="range" min="0" step="0.1" value="0"><time id="duration">0:00</time></div><div id="controls"><button id="before" aria-label="上一首"><svg><use href="#prev"/></svg></button><button class="circle" id="pp" aria-label="播放或暂停"><svg><use href="#play"/></svg></button><button id="after" aria-label="下一首"><svg class="flip"><use href="#prev"/></svg></button></div><div id="tracks"></div></div>
+ <p id="empty">选几首喜欢的歌，陪你逛罗曼城。<br>可以一次选择多首，按列表循环播放。</p>
+ <button id="import"><svg><use href="#music"/></svg>选择本地音乐</button><input id="files" hidden type="file" multiple accept="audio/*,.mp3,.m4a,.flac,.wav,.ogg">
+ <small id="privacy">歌曲只保存在本机浏览器，不会上传。</small>
+ <button id="clear" hidden>清空歌单</button>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script src="three.min.js"></script><script src="toys.js"></script><script src="engine.js"></script><script src="game.js"></script>
+</body></html>
